@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Lingua Buddy – Bản HTML 1 file</title>
+<style>
+    :root{
+      --bg:#f7f9fc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#26a69a;--ok:#2e7d32;--warn:#ffb300;
+      --border:#e2e8f0;--shadow:0 6px 20px rgba(2,6,23,.06);--radius:16px
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;background:linear-gradient(135deg, #e0f7fa, #ffffff)}
+    .wrap{max-width:1000px;margin:0 auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    h1{margin:0;font-size:clamp(20px,3vw,28px);letter-spacing:-.2px;display:flex;gap:10px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#4338ca;padding:4px 8px;border-radius:999px;font-weight:600;font-size:12px}
+    .stat{display:flex;align-items:center;gap:6px;margin-left:10px;font-weight:700}
+    .muted{color:var(--muted)} .row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{appearance:none;border:1px solid var(--border);background:#fff;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:600}
+    .btn:hover{box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent}
+    .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+    .btn.ok{background:var(--ok);color:#fff;border-color:transparent}
+    .btn.warn{background:var(--warn);color:#111827;border-color:transparent}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h2{margin:0 0 6px 0;font-size:18px}
+    .card .head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .card .body{padding:16px 18px}
+    .grid{display:grid;gap:12px} .g2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+    .word{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:12px}
+    .word .en{font-weight:700} .word .ipa{color:var(--muted);font-size:12px;margin-left:6px}
+    .pill{border:1px solid var(--border);padding:6px 10px;border-radius:999px;background:#fff;cursor:pointer}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .tab{padding:10px;border:1px solid var(--border);border-radius:12px;background:#fff;text-align:center;font-weight:700;cursor:pointer}
+    .tab.active{background:#111827;color:#fff}
+    .progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+    .progress > div{height:100%;background:var(--accent);width:0}
+    .toast{padding:10px 12px;border-radius:12px;border:1px solid var(--border)}
+    .toast.ok{background:#ecfdf5;border-color:#bbf7d0}
+    .toast.warn{background:#fffbeb;border-color:#fde68a}
+    .foot{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+    input[type=text]{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px}
+    .pack-switch{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.pack-switch::-webkit-scrollbar{height:8px}
+.pack-switch::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:999px}
+.pack-switch button{flex:0 0 auto}
+    @media (max-width:640px){.tabs{grid-template-columns:repeat(2,1fr)}}
+  
+.word{background:#f0fdfd;} .btn:hover{transform:scale(1.05);transition:0.2s;}</style>
+<style>
+.topic-nav {
+  display: inline-block;
+  vertical-align: middle;
+}
+.topic-nav button {
+  font-size: 1.2em;
+  padding: 5px 10px;
+  margin: 0 5px;
+}
+</style>
+
+<style>
+body { font-size: 18px; line-height: 1.5; }
+button, .btn { font-size: 18px; padding: 10px 16px; border-radius: 12px; }
+input, select { font-size: 18px; padding: 8px; }
+.row { flex-wrap: wrap; gap: 10px; }
+.en { font-size: 20px; font-weight: bold; }
+.ipa { font-size: 18px; }
+.muted { font-size: 16px; }
+.card { padding: 14px; border-radius: 14px; }
+.container { padding: 10px; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>✨ TRỢ LÝ ẢO CỦA ĐẶNG THÁI DƯƠNG </h1>
+<div class="row">
+<div class="stat">XP: <span id="xp">0</span></div>
+<div class="stat">Chuỗi ngày: <span id="streak">0</span>🔥</div>
+<button class="btn" id="reset">Reset</button>
+</div>
+</header>
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="learn">Học từ</button>
+<button class="tab" data-tab="pronounce">Phát âm</button>
+<button class="tab" data-tab="dialogue">Hội thoại</button>
+<button class="tab" data-tab="quiz">Kiểm tra</button>
+</div>
+<section aria-labelledby="tab-learn" class="card" id="learn" role="tabpanel">
+<div class="head">
+<h2 id="packTitle">Chào hỏi &amp; Giới thiệu</h2>
+<div class="topic-nav"></div><div class="pack-switch"><div class="topic-nav"></div>
+<span class="muted">Chọn gói:</span>
+<div class="pack-switch" id="packButtons"></div>
+</div>
+</div>
+<div class="body">
+<div class="grid g2" id="learnGrid"></div>
+</div>
+</section>
+<section class="card" hidden="" id="pronounce">
+<div class="head"><h2>🎙️ Luyện phát âm</h2></div>
+<div class="body">
+<div class="muted" id="srStatus">Nhấn “Đọc” để bắt đầu kiểm tra phát âm. Khuyên dùng Chrome.</div>
+<div class="grid g2" id="pronounceGrid" style="margin-top:12px"></div>
+<div id="pronounceResult" style="margin-top:12px"></div>
+</div>
+</section>
+<section class="card" hidden="" id="dialogue">
+<div class="head"><h2>💬 Mẫu hội thoại cơ bản</h2></div>
+<div class="body" id="dialogueBody"></div>
+</section>
+<section class="card" hidden="" id="quiz">
+<div class="head"><h2>▶️ Bài kiểm tra nhanh</h2></div>
+<div class="body">
+<div id="quizBox"></div>
+<div class="progress" style="margin-top:10px"><div id="quizProgress"></div></div>
+<div class="muted" id="quizCounter" style="margin-top:6px"></div>
+</div>
+</section>
+<div class="foot">Made for beginners · Lưu tiến độ trong trình duyệt · Mẹo: học 10 phút/ngày</div>
+</div>
+<script>
+// ---- Data ----
+const CURRICULUM = {
+greetings: {
+title: "Chào hỏi & Giới thiệu",
+words: [{
+en: "hello",
+vi: "xin chào",
+ipa: "/həˈloʊ/"
+}, {
+en: "hi",
+vi: "chào",
+ipa: "/haɪ/"
+}, {
+en: "good morning",
+vi: "chào buổi sáng",
+ipa: "/ˌɡʊd ˈmɔːrnɪŋ/"
+}, {
+en: "goodbye",
+vi: "tạm biệt",
+ipa: "/ˌɡʊdˈbaɪ/"
+}, {
+en: "please",
+vi: "làm ơn",
+ipa: "/pliːz/"
+}, {
+en: "thank you",
+vi: "cảm ơn",
+ipa: "/ˈθæŋk juː/"
+}, {
+en: "sorry",
+vi: "xin lỗi",
+ipa: "/ˈsɒri/"
+}, {
+en: "nice to meet you",
+vi: "rất vui được gặp bạn",
+ipa: "/naɪs tə ˈmiːt juː/"
+}],
+phrases: [{
+en: "My name is …",
+vi: "Tên tôi là …"
+}, {
+en: "How are you?",
+vi: "Bạn khỏe không?"
+}, {
+en: "I'm fine, thank you.",
+vi: "Tôi khỏe, cảm ơn."
+}, {en: "Where are you from?", vi: "Bạn đến từ đâu?"}, {en: "I'm from Vietnam.", vi: "Tôi đến từ Việt Nam."}]
+},
+daily: {
+title: "Từ vựng hằng ngày",
+words: [{
+en: "water",
+vi: "nước",
+ipa: "/ˈwɔːtər/"
+}, {
+en: "food",
+vi: "đồ ăn",
+ipa: "/fuːd/"
+}, {
+en: "house",
+vi: "ngôi nhà",
+ipa: "/haʊs/"
+}, {
+en: "school",
+vi: "trường học",
+ipa: "/skuːl/"
+}, {
+en: "book",
+vi: "sách",
+ipa: "/bʊk/"
+}, {
+en: "phone",
+vi: "điện thoại",
+ipa: "/foʊn/"
+}, {
+en: "today",
+vi: "hôm nay",
+ipa: "/təˈdeɪ/"
+}, {
+en: "tomorrow",
+vi: "ngày mai",
+ipa: "/təˈmɒroʊ/"
+}],
+phrases: [{
+en: "I need water.",
+vi: "Tôi cần nước."
+}, {
+en: "Where is the school?",
+vi: "Trường ở đâu?"
+}, {
+en: "See you tomorrow!",
+vi: "Hẹn gặp bạn ngày mai!"
+}, {en: "What time is it?", vi: "Mấy giờ rồi?"}, {en: "I am busy today.", vi: "Hôm nay tôi bận."}]
+},
+family: {
+title: "Gia đình",
+words: [{
+en: "father",
+vi: "bố",
+ipa: "/ˈfɑː.ðər/"
+}, {
+en: "mother",
+vi: "mẹ",
+ipa: "/ˈmʌð.ər/"
+}, {
+en: "brother",
+vi: "anh/em trai",
+ipa: "/ˈbrʌð.ər/"
+}, {
+en: "sister",
+vi: "chị/em gái",
+ipa: "/ˈsɪs.tər/"
+}, {
+en: "grandma",
+vi: "bà",
+ipa: "/ˈɡræn.mɑː/"
+}, {
+en: "grandpa",
+vi: "ông",
+ipa: "/ˈɡræn.pɑː/"
+}, {
+en: "family",
+vi: "gia đình",
+ipa: "/ˈfæm.əl.i/"
+}, {
+en: "baby",
+vi: "em bé",
+ipa: "/ˈbeɪ.bi/"
+}],
+phrases: [{
+en: "This is my mother.",
+vi: "Đây là mẹ của tôi."
+}, {
+en: "I love my family.",
+vi: "Tôi yêu gia đình tôi."
+}, {
+en: "He is my brother.",
+vi: "Đây là anh/em trai của tôi."
+}, {en: "Do you have siblings?", vi: "Bạn có anh chị em không?"}, {en: "My father is tall.", vi: "Bố tôi cao."}]
+},
+school: {
+title: "Trường học",
+words: [{
+en: "teacher",
+vi: "giáo viên",
+ipa: "/ˈtiː.tʃər/"
+}, {
+en: "student",
+vi: "học sinh",
+ipa: "/ˈstuː.dnt/"
+}, {
+en: "classroom",
+vi: "phòng học",
+ipa: "/ˈklæs.rʊm/"
+}, {
+en: "desk",
+vi: "bàn học",
+ipa: "/desk/"
+}, {
+en: "chair",
+vi: "ghế",
+ipa: "/tʃeər/"
+}, {
+en: "blackboard",
+vi: "bảng",
+ipa: "/ˈblæk.bɔːrd/"
+}, {
+en: "pencil",
+vi: "bút chì",
+ipa: "/ˈpen.səl/"
+}, {
+en: "ruler",
+vi: "thước kẻ",
+ipa: "/ˈruː.lər/"
+}],
+phrases: [{
+en: "This is my classroom.",
+vi: "Đây là phòng học của tôi."
+}, {
+en: "I have a pencil.",
+vi: "Tôi có một cây bút chì."
+}, {
+en: "The teacher is nice.",
+vi: "Cô giáo rất dễ thương."
+}, {en: "The students are in class.", vi: "Học sinh đang ở trong lớp."}, {en: "I like my teacher.", vi: "Tôi thích giáo viên của tôi."}]
+},
+colors: {
+title: "Màu sắc",
+words: [{
+en: "red",
+vi: "đỏ",
+ipa: "/red/"
+}, {
+en: "blue",
+vi: "xanh dương",
+ipa: "/bluː/"
+}, {
+en: "green",
+vi: "xanh lá",
+ipa: "/ɡriːn/"
+}, {
+en: "yellow",
+vi: "vàng",
+ipa: "/ˈjel.oʊ/"
+}, {
+en: "black",
+vi: "đen",
+ipa: "/blæk/"
+}, {
+en: "white",
+vi: "trắng",
+ipa: "/waɪt/"
+}, {
+en: "orange",
+vi: "cam",
+ipa: "/ˈɒr.ɪndʒ/"
+}, {
+en: "pink",
+vi: "hồng",
+ipa: "/pɪŋk/"
+}],
+phrases: [{
+en: "I like blue.",
+vi: "Tôi thích màu xanh dương."
+}, {
+en: "What color is it?",
+vi: "Nó màu gì?"
+}, {
+en: "This balloon is red.",
+vi: "Quả bóng bay này màu đỏ."
+}, {en: "I see a green tree.", vi: "Tôi thấy một cái cây màu xanh lá."}, {en: "The sky is blue.", vi: "Bầu trời màu xanh dương."}]
+},
+toys: {
+title: "Đồ chơi",
+words: [{
+en: "doll",
+vi: "búp bê",
+ipa: "/dɒl/"
+}, {
+en: "car",
+vi: "xe ô tô",
+ipa: "/kɑːr/"
+}, {
+en: "ball",
+vi: "quả bóng",
+ipa: "/bɔːl/"
+}, {
+en: "kite",
+vi: "diều",
+ipa: "/kaɪt/"
+}, {
+en: "robot",
+vi: "robot",
+ipa: "/ˈroʊ.bɑːt/"
+}, {
+en: "train",
+vi: "tàu hỏa",
+ipa: "/treɪn/"
+}, {
+en: "puzzle",
+vi: "trò xếp hình",
+ipa: "/ˈpʌz.əl/"
+}, {
+en: "teddy bear",
+vi: "gấu bông",
+ipa: "/ˈtɛd.i beər/"
+}],
+phrases: [{
+en: "This is my kite.",
+vi: "Đây là con diều của tôi."
+}, {
+en: "I have a robot.",
+vi: "Tôi có một robot."
+}, {
+en: "The ball is blue.",
+vi: "Quả bóng màu xanh dương."
+}, {en: "I play with my toys.", vi: "Tôi chơi với đồ chơi của tôi."}, {en: "The robot is big.", vi: "Con robot thì to."}]
+},
+pets: {
+title: "Thú cưng",
+words: [{
+en: "cat",
+vi: "mèo",
+ipa: "/kæt/"
+}, {
+en: "dog",
+vi: "chó",
+ipa: "/dɔːɡ/"
+}, {
+en: "fish",
+vi: "cá",
+ipa: "/fɪʃ/"
+}, {
+en: "bird",
+vi: "chim",
+ipa: "/bɜːrd/"
+}, {
+en: "rabbit",
+vi: "thỏ",
+ipa: "/ˈræb.ɪt/"
+}, {
+en: "turtle",
+vi: "rùa",
+ipa: "/ˈtɜːr.t̬əl/"
+}, {
+en: "hamster",
+vi: "chuột hamster",
+ipa: "/ˈhæm.stər/"
+}, {
+en: "parrot",
+vi: "vẹt",
+ipa: "/ˈpær.ət/"
+}],
+phrases: [{
+en: "Do you have a pet?",
+vi: "Bạn có thú cưng không?"
+}, {
+en: "My cat is cute.",
+vi: "Con mèo của tôi rất dễ thương."
+}, {
+en: "The dog is in the garden.",
+vi: "Con chó đang ở trong vườn."
+}, {en: "My dog likes to run.", vi: "Con chó của tôi thích chạy."}, {en: "The cat is sleeping.", vi: "Con mèo đang ngủ."}]
+},
+house: {
+title: "Ngôi nhà",
+words: [{
+en: "living room",
+vi: "phòng khách",
+ipa: "/ˈlɪv.ɪŋ ruːm/"
+}, {
+en: "kitchen",
+vi: "nhà bếp",
+ipa: "/ˈkɪtʃ.ən/"
+}, {
+en: "bedroom",
+vi: "phòng ngủ",
+ipa: "/ˈbed.ruːm/"
+}, {
+en: "bathroom",
+vi: "phòng tắm",
+ipa: "/ˈbæθ.ruːm/"
+}, {
+en: "door",
+vi: "cửa",
+ipa: "/dɔːr/"
+}, {
+en: "window",
+vi: "cửa sổ",
+ipa: "/ˈwɪn.doʊ/"
+}, {
+en: "table",
+vi: "bàn",
+ipa: "/ˈteɪ.bəl/"
+}, {
+en: "chair",
+vi: "ghế",
+ipa: "/tʃeər/"
+}],
+phrases: [{
+en: "This is my bedroom.",
+vi: "Đây là phòng ngủ của tôi."
+}, {
+en: "Open the window, please.",
+vi: "Làm ơn mở cửa sổ."
+}, {
+en: "The table is in the kitchen.",
+vi: "Cái bàn ở trong bếp."
+}, {en: "The kitchen is clean.", vi: "Nhà bếp sạch sẽ."}, {en: "Close the door, please.", vi: "Làm ơn đóng cửa lại."}]
+},
+numbers: {
+title: "Số đếm",
+words: [{
+en: "one",
+vi: "một",
+ipa: "/wʌn/"
+}, {
+en: "two",
+vi: "hai",
+ipa: "/tuː/"
+}, {
+en: "three",
+vi: "ba",
+ipa: "/θriː/"
+}, {
+en: "four",
+vi: "bốn",
+ipa: "/fɔːr/"
+}, {
+en: "five",
+vi: "năm",
+ipa: "/faɪv/"
+}, {
+en: "six",
+vi: "sáu",
+ipa: "/sɪks/"
+}, {
+en: "seven",
+vi: "bảy",
+ipa: "/ˈsev.ən/"
+}, {
+en: "eight",
+vi: "tám",
+ipa: "/eɪt/"
+}],
+phrases: [{
+en: "Count from one to eight.",
+vi: "Đếm từ 1 đến 8."
+}, {
+en: "I am eight years old.",
+vi: "Tôi 8 tuổi."
+}, {
+en: "How many books?",
+vi: "Có bao nhiêu cuốn sách?"
+}, {en: "I have two books.", vi: "Tôi có hai quyển sách."}, {en: "Count to ten.", vi: "Đếm tới mười."}]
+},
+body: {
+title: "Cơ thể",
+words: [{
+en: "head",
+vi: "đầu",
+ipa: "/hed/"
+}, {
+en: "eye",
+vi: "mắt",
+ipa: "/aɪ/"
+}, {
+en: "ear",
+vi: "tai",
+ipa: "/ɪər/"
+}, {
+en: "nose",
+vi: "mũi",
+ipa: "/noʊz/"
+}, {
+en: "mouth",
+vi: "miệng",
+ipa: "/maʊθ/"
+}, {
+en: "hand",
+vi: "bàn tay",
+ipa: "/hænd/"
+}, {
+en: "leg",
+vi: "chân",
+ipa: "/leɡ/"
+}, {
+en: "foot",
+vi: "bàn chân",
+ipa: "/fʊt/"
+}],
+phrases: [{
+en: "Touch your head.",
+vi: "Chạm vào đầu của bạn."
+}, {
+en: "Close your eyes.",
+vi: "Nhắm mắt lại."
+}, {
+en: "Wash your hands.",
+vi: "Rửa tay nhé."
+}, {en: "My eyes are blue.", vi: "Mắt tôi màu xanh."}, {en: "Wash your face.", vi: "Rửa mặt đi."}]
+},
+food: {
+title: "Thức ăn",
+words: [{
+en: "rice",
+vi: "cơm",
+ipa: "/raɪs/"
+}, {
+en: "noodles",
+vi: "mì",
+ipa: "/ˈnuː.dlz/"
+}, {
+en: "soup",
+vi: "súp",
+ipa: "/suːp/"
+}, {
+en: "chicken",
+vi: "gà",
+ipa: "/ˈtʃɪk.ɪn/"
+}, {
+en: "fish",
+vi: "cá",
+ipa: "/fɪʃ/"
+}, {
+en: "egg",
+vi: "trứng",
+ipa: "/eɡ/"
+}, {
+en: "bread",
+vi: "bánh mì",
+ipa: "/bred/"
+}, {
+en: "milk",
+vi: "sữa",
+ipa: "/mɪlk/"
+}],
+phrases: [{
+en: "I like rice and chicken.",
+vi: "Tôi thích cơm và gà."
+}, {
+en: "Do you want some soup?",
+vi: "Bạn muốn ăn súp không?"
+}, {
+en: "I drink milk every day.",
+vi: "Tôi uống sữa mỗi ngày."
+}, {en: "I like bread and milk.", vi: "Tôi thích bánh mì và sữa."}, {en: "The soup is hot.", vi: "Món súp nóng."}]
+},
+fruits: {
+title: "Trái cây",
+words: [{
+en: "apple",
+vi: "táo",
+ipa: "/ˈæp.əl/"
+}, {
+en: "banana",
+vi: "chuối",
+ipa: "/bəˈnæn.ə/"
+}, {
+en: "orange",
+vi: "cam",
+ipa: "/ˈɔːr.ɪndʒ/"
+}, {
+en: "grape",
+vi: "nho",
+ipa: "/ɡreɪp/"
+}, {
+en: "mango",
+vi: "xoài",
+ipa: "/ˈmæŋ.ɡoʊ/"
+}, {
+en: "pineapple",
+vi: "dứa/thơm",
+ipa: "/ˈpaɪnˌæp.əl/"
+}, {
+en: "watermelon",
+vi: "dưa hấu",
+ipa: "/ˈwɔː.t̬ɚˌmel.ən/"
+}, {
+en: "strawberry",
+vi: "dâu tây",
+ipa: "/ˈstrɔːˌber.i/"
+}],
+phrases: [{
+en: "I like mangoes.",
+vi: "Tôi thích xoài."
+}, {
+en: "Apples are red.",
+vi: "Táo có màu đỏ."
+}, {
+en: "Would you like some grapes?",
+vi: "Bạn muốn ăn nho không?"
+}, {en: "I eat an apple.", vi: "Tôi ăn một quả táo."}, {en: "Bananas are yellow.", vi: "Chuối có màu vàng."}]
+},
+vegetables: {
+title: "Rau củ",
+words: [{
+en: "carrot",
+vi: "cà rốt",
+ipa: "/ˈkær.ət/"
+}, {
+en: "potato",
+vi: "khoai tây",
+ipa: "/pəˈteɪ.t̬oʊ/"
+}, {
+en: "tomato",
+vi: "cà chua",
+ipa: "/təˈmeɪ.t̬oʊ/"
+}, {
+en: "cabbage",
+vi: "bắp cải",
+ipa: "/ˈkæb.ɪdʒ/"
+}, {
+en: "onion",
+vi: "hành tây",
+ipa: "/ˈʌn.jən/"
+}, {
+en: "cucumber",
+vi: "dưa leo",
+ipa: "/ˈkjuː.kʌm.bər/"
+}, {
+en: "lettuce",
+vi: "xà lách",
+ipa: "/ˈlet̬.ɪs/"
+}, {
+en: "corn",
+vi: "ngô/bắp",
+ipa: "/kɔːrn/"
+}],
+phrases: [{
+en: "The soup has carrots.",
+vi: "Món súp có cà rốt."
+}, {
+en: "I like fresh lettuce.",
+vi: "Tôi thích rau xà lách tươi."
+}, {
+en: "We buy tomatoes at the market.",
+vi: "Chúng tôi mua cà chua ở chợ."
+}, {en: "Potatoes are tasty.", vi: "Khoai tây ngon."}, {en: "Carrots are orange.", vi: "Cà rốt màu cam."}]
+},
+weather: {
+title: "Thời tiết",
+words: [{
+en: "sunny",
+vi: "nắng",
+ipa: "/ˈsʌn.i/"
+}, {
+en: "rainy",
+vi: "mưa",
+ipa: "/ˈreɪ.ni/"
+}, {
+en: "cloudy",
+vi: "nhiều mây",
+ipa: "/ˈklaʊ.di/"
+}, {
+en: "windy",
+vi: "gió",
+ipa: "/ˈwɪn.di/"
+}, {
+en: "snowy",
+vi: "tuyết",
+ipa: "/ˈsnoʊ.i/"
+}, {
+en: "hot",
+vi: "nóng",
+ipa: "/hɒt/"
+}, {
+en: "cold",
+vi: "lạnh",
+ipa: "/koʊld/"
+}, {
+en: "warm",
+vi: "ấm áp",
+ipa: "/wɔːrm/"
+}],
+phrases: [{
+en: "It is sunny today.",
+vi: "Hôm nay trời nắng."
+}, {
+en: "I like rainy days.",
+vi: "Tôi thích những ngày mưa."
+}, {
+en: "Is it cold outside?",
+vi: "Ngoài trời có lạnh không?"
+}, {en: "It is windy today.", vi: "Hôm nay trời nhiều gió."}, {en: "I like sunny weather.", vi: "Tôi thích thời tiết nắng."}]
+},
+clothes: {
+title: "Quần áo",
+words: [{
+en: "shirt",
+vi: "áo sơ mi",
+ipa: "/ʃɜːrt/"
+}, {
+en: "T-shirt",
+vi: "áo thun",
+ipa: "/ˈtiː.ʃɜːrt/"
+}, {
+en: "dress",
+vi: "váy/đầm",
+ipa: "/dres/"
+}, {
+en: "skirt",
+vi: "chân váy",
+ipa: "/skɜːrt/"
+}, {
+en: "pants",
+vi: "quần dài",
+ipa: "/pænts/"
+}, {
+en: "shorts",
+vi: "quần short",
+ipa: "/ʃɔːrts/"
+}, {
+en: "shoes",
+vi: "giày",
+ipa: "/ʃuːz/"
+}, {
+en: "hat",
+vi: "mũ/nón",
+ipa: "/hæt/"
+}],
+phrases: [{
+en: "I have a blue T-shirt.",
+vi: "Tôi có một áo thun màu xanh."
+}, {
+en: "Put on your shoes.",
+vi: "Đi giày vào nhé."
+}, {
+en: "The dress is pink.",
+vi: "Chiếc váy màu hồng."
+}, {en: "My shoes are black.", vi: "Giày của tôi màu đen."}, {en: "Wear your hat.", vi: "Đội mũ của bạn."}]
+},
+transport: {
+title: "Phương tiện giao thông",
+words: [{
+en: "bus",
+vi: "xe buýt",
+ipa: "/bʌs/"
+}, {
+en: "car",
+vi: "xe ô tô",
+ipa: "/kɑːr/"
+}, {
+en: "bike",
+vi: "xe đạp",
+ipa: "/baɪk/"
+}, {
+en: "motorbike",
+vi: "xe máy",
+ipa: "/ˈmoʊ.t̬ɚ.baɪk/"
+}, {
+en: "train",
+vi: "tàu hỏa",
+ipa: "/treɪn/"
+}, {
+en: "plane",
+vi: "máy bay",
+ipa: "/pleɪn/"
+}, {
+en: "boat",
+vi: "thuyền",
+ipa: "/boʊt/"
+}, {
+en: "taxi",
+vi: "xe taxi",
+ipa: "/ˈtæk.si/"
+}],
+phrases: [{
+en: "I go to school by bike.",
+vi: "Tôi đi học bằng xe đạp."
+}, {
+en: "We take a bus.",
+vi: "Chúng tôi đi xe buýt."
+}, {
+en: "The train is fast.",
+vi: "Tàu hỏa rất nhanh."
+}, {en: "The bus is late.", vi: "Xe buýt đến trễ."}, {en: "I ride my bike.", vi: "Tôi đi xe đạp."}]
+},
+places: {
+title: "Địa điểm",
+words: [{
+en: "home",
+vi: "nhà",
+ipa: "/hoʊm/"
+}, {
+en: "school",
+vi: "trường học",
+ipa: "/skuːl/"
+}, {
+en: "park",
+vi: "công viên",
+ipa: "/pɑːrk/"
+}, {
+en: "store",
+vi: "cửa hàng",
+ipa: "/stɔːr/"
+}, {
+en: "library",
+vi: "thư viện",
+ipa: "/ˈlaɪ.brer.i/"
+}, {
+en: "hospital",
+vi: "bệnh viện",
+ipa: "/ˈhɒs.pɪ.tl̩/"
+}, {
+en: "post office",
+vi: "bưu điện",
+ipa: "/ˈpoʊst ˌɒf.ɪs/"
+}, {
+en: "farm",
+vi: "nông trại",
+ipa: "/fɑːrm/"
+}],
+phrases: [{
+en: "They are in the park.",
+vi: "Họ đang ở công viên."
+}, {
+en: "I am at home.",
+vi: "Tôi đang ở nhà."
+}, {
+en: "Let's go to the library.",
+vi: "Chúng ta đi thư viện nhé."
+}, {en: "The park is big.", vi: "Công viên rộng lớn."}, {en: "I go to the store.", vi: "Tôi đi tới cửa hàng."}]
+},
+hobbies: {
+title: "Sở thích",
+words: [{
+en: "read",
+vi: "đọc sách",
+ipa: "/riːd/"
+}, {
+en: "draw",
+vi: "vẽ",
+ipa: "/drɔː/"
+}, {
+en: "sing",
+vi: "hát",
+ipa: "/sɪŋ/"
+}, {
+en: "dance",
+vi: "nhảy múa",
+ipa: "/dæns/"
+}, {
+en: "play chess",
+vi: "chơi cờ",
+ipa: "/pleɪ tʃes/"
+}, {
+en: "cook",
+vi: "nấu ăn",
+ipa: "/kʊk/"
+}, {
+en: "garden",
+vi: "làm vườn",
+ipa: "/ˈɡɑːr.dən/"
+}, {
+en: "take photos",
+vi: "chụp ảnh",
+ipa: "/teɪk ˈfoʊ.toʊz/"
+}],
+phrases: [{
+en: "I like to draw.",
+vi: "Tôi thích vẽ."
+}, {
+en: "Do you sing?",
+vi: "Bạn có hát không?"
+}, {
+en: "My hobby is reading.",
+vi: "Sở thích của tôi là đọc sách."
+}, {en: "I love to sing.", vi: "Tôi thích hát."}, {en: "She likes to dance.", vi: "Cô ấy thích nhảy."}]
+},
+sports: {
+title: "Thể thao",
+words: [{
+en: "football",
+vi: "bóng đá",
+ipa: "/ˈfʊt.bɔːl/"
+}, {
+en: "basketball",
+vi: "bóng rổ",
+ipa: "/ˈbæs.kət.bɔːl/"
+}, {
+en: "badminton",
+vi: "cầu lông",
+ipa: "/ˈbæd.mɪn.tən/"
+}, {
+en: "swimming",
+vi: "bơi lội",
+ipa: "/ˈswɪm.ɪŋ/"
+}, {
+en: "cycling",
+vi: "đạp xe",
+ipa: "/ˈsaɪ.klɪŋ/"
+}, {
+en: "table tennis",
+vi: "bóng bàn",
+ipa: "/ˈteɪ.bəl ˈten.ɪs/"
+}, {
+en: "running",
+vi: "chạy bộ",
+ipa: "/ˈrʌn.ɪŋ/"
+}, {
+en: "volleyball",
+vi: "bóng chuyền",
+ipa: "/ˈvɒl.i.bɔːl/"
+}],
+phrases: [{
+en: "I play football.",
+vi: "Tôi chơi bóng đá."
+}, {
+en: "She goes swimming.",
+vi: "Bạn ấy đi bơi."
+}, {
+en: "We like badminton.",
+vi: "Chúng tôi thích cầu lông."
+}, {en: "He plays basketball.", vi: "Anh ấy chơi bóng rổ."}, {en: "We run every morning.", vi: "Chúng tôi chạy mỗi sáng."}]
+},
+jobs: {
+title: "Nghề nghiệp",
+words: [{
+en: "doctor",
+vi: "bác sĩ",
+ipa: "/ˈdɒk.tər/"
+}, {
+en: "nurse",
+vi: "y tá",
+ipa: "/nɜːrs/"
+}, {
+en: "teacher",
+vi: "giáo viên",
+ipa: "/ˈtiː.tʃər/"
+}, {
+en: "farmer",
+vi: "nông dân",
+ipa: "/ˈfɑːr.mər/"
+}, {
+en: "police officer",
+vi: "cảnh sát",
+ipa: "/pəˈliːs ˈɒf.ɪ.sər/"
+}, {
+en: "driver",
+vi: "tài xế",
+ipa: "/ˈdraɪ.vər/"
+}, {
+en: "cook",
+vi: "đầu bếp",
+ipa: "/kʊk/"
+}, {
+en: "worker",
+vi: "công nhân",
+ipa: "/ˈwɜː.kər/"
+}],
+phrases: [{
+en: "My mother is a teacher.",
+vi: "Mẹ tôi là giáo viên."
+}, {
+en: "He is a driver.",
+vi: "Anh ấy là tài xế."
+}, {
+en: "The doctor helps people.",
+vi: "Bác sĩ giúp đỡ mọi người."
+}, {en: "The nurse is kind.", vi: "Y tá rất tốt bụng."}, {en: "My father is a farmer.", vi: "Bố tôi là nông dân."}]
+},
+travel: {
+title: "Du lịch",
+words: [{
+en: "airport",
+vi: "sân bay",
+ipa: "/ˈer.pɔːrt/"
+}, {
+en: "ticket",
+vi: "vé",
+ipa: "/ˈtɪk.ɪt/"
+}, {
+en: "hotel",
+vi: "khách sạn",
+ipa: "/hoʊˈtel/"
+}, {
+en: "passport",
+vi: "hộ chiếu",
+ipa: "/ˈpæs.pɔːrt/"
+}, {
+en: "beach",
+vi: "bãi biển",
+ipa: "/biːtʃ/"
+}, {
+en: "map",
+vi: "bản đồ",
+ipa: "/mæp/"
+}, {
+en: "guide",
+vi: "hướng dẫn viên",
+ipa: "/ɡaɪd/"
+}, {
+en: "souvenir",
+vi: "quà lưu niệm",
+ipa: "/ˌsuː.vəˈnɪr/"
+}],
+phrases: [{
+en: "Where is the hotel?",
+vi: "Khách sạn ở đâu?"
+}, {
+en: "I lost my passport.",
+vi: "Tôi bị mất hộ chiếu."
+}, {
+en: "How much is the ticket?",
+vi: "Vé bao nhiêu tiền?"
+}, {en: "The beach is beautiful.", vi: "Bãi biển đẹp."}, {en: "I need a ticket.", vi: "Tôi cần một tấm vé."}]
+}
+};
+
+// ---- State ----
+const STORAGE_KEY = "lingua-buddy-offline-v1";
+const defaultState = { known:{}, xp:0, streak:0, lastDay:null, activeTab:"learn", activePack:"greetings" };
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : structuredClone(defaultState);
+  }catch(e){ return structuredClone(defaultState); }
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function setState(patch){
+  state = { ...state, ...patch };
+  saveState();
+  render();
+}
+
+// streak update on open
+(function(){
+  const today = new Date().toDateString();
+  if(state.lastDay !== today){
+    state.streak = state.lastDay ? state.streak + 1 : 1;
+    state.lastDay = today;
+    saveState();
+  }
+})();
+
+// ---- Speech helpers ----
+function speak(text, lang="en-US"){
+  if(!("speechSynthesis" in window)) return alert("Trình duyệt chưa hỗ trợ speechSynthesis.");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+let rec = null, srSupported = false, listening = false;
+(function initSR(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    srSupported = true;
+    rec = new SR();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onend = ()=>{ listening=false; updateSRStatus(); };
+  } else {
+    srSupported = false;
+  }
+})();
+
+function startListenOnce(onResult){
+  if(!rec) return;
+  listening = true; updateSRStatus();
+  rec.onresult = e => { const text = e.results[0][0].transcript; onResult(text); };
+  rec.start();
+}
+function updateSRStatus(){
+  const el = document.getElementById("srStatus");
+  el.textContent = srSupported ? (listening ? "Đang nghe… hãy đọc to từ bạn chọn." : "Nhấn “Đọc” ở mỗi từ để bắt đầu. (Chrome hỗ trợ tốt nhất)") : "Trình duyệt của bạn chưa hỗ trợ Speech Recognition (nên dùng Chrome).";
+}
+
+// ---- UI bind ----
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click", ()=> setState({activeTab: btn.dataset.tab}));
+});
+document.getElementById("reset").addEventListener("click", ()=>{
+  if(confirm("Xóa toàn bộ tiến độ?")){ state = structuredClone(defaultState); saveState(); render(); }
+});
+document.querySelectorAll(".pack-switch .pill").forEach(b=>{
+  b.addEventListener("click", ()=> setState({activePack: b.dataset.pack}));
+});
+
+// ---- Renderers ----
+function renderHeader(){
+  document.getElementById("xp").textContent = state.xp;
+  document.getElementById("streak").textContent = state.streak;
+}
+
+function renderTabs(){
+  const tabs = ["learn","pronounce","dialogue","quiz"];
+  tabs.forEach(t=>{
+    const tabBtn = document.querySelector(`.tab[data-tab="${t}"]`);
+    const panel = document.getElementById(t);
+    tabBtn.classList.toggle("active", state.activeTab===t);
+    panel.hidden = state.activeTab!==t;
+  });
+}
+
+function renderPackButtons(){
+  const cont = document.getElementById("packButtons");
+  cont.innerHTML = "";
+  Object.keys(CURRICULUM).forEach(key=>{
+    const btn = document.createElement("button");
+    btn.className = "pill";
+    btn.dataset.pack = key;
+    btn.textContent = CURRICULUM[key].title;
+    if(state.activePack===key) btn.classList.add("ok");
+    btn.addEventListener("click", ()=> setState({activePack:key}));
+    cont.appendChild(btn);
+  });
+}
+
+function renderLearn(){
+  renderPackButtons();
+  const pack = CURRICULUM[state.activePack];
+  document.getElementById("packTitle").textContent = pack.title;
+  const box = document.getElementById("learnGrid");
+  box.innerHTML = "";
+  pack.words.forEach(w=>{
+    
+          const imgName = w.en.toLowerCase().replace(/\s+/g, '_') + '.jpg';
+          const imgSrc = 'images/' + imgName;
+          const imgTag = ``;
+        
+    const row = document.createElement("div");
+    row.className = "word";
+    row.innerHTML = `
+      <div style='flex:1'>
+        <div class="en">${w.en} <span class="ipa">${w.ipa}</span></div>
+        <div class="muted" style="font-size:13px">${w.vi}</div>
+      </div>
+      <div class='row'>
+        <button class="btn" data-act="hear">🔊 Nghe</button>
+        <button class="btn ${state.known[w.en]?'ok':''}" data-act="known">${state.known[w.en]?'✓ Đã nhớ':'✓ Đánh dấu đã nhớ'}</button>
+      </div>
+    `;
+    row.querySelector('[data-act="hear"]').addEventListener("click", ()=> speak(w.en));
+    row.querySelector('[data-act="known"]').addEventListener("click", ()=>{
+      state.known[w.en] = true; state.xp += 5; saveState(); renderHeader(); renderLearn();
+    });
+    box.appendChild(row);
+  });
+}
+
+function allWords(){
+  const pack = CURRICULUM[state.activePack];
+  return pack ? pack.words : [];
+}
+
+let currentPronounceTarget = null;
+function renderPronounce(){
+  updateSRStatus();
+  const box = document.getElementById("pronounceGrid");
+  box.innerHTML = "";
+  allWords().forEach(w=>{
+    
+          const imgName = w.en.toLowerCase().replace(/\s+/g, '_') + '.jpg';
+          const imgSrc = 'images/' + imgName;
+          const imgTag = ``;
+        
+    const row = document.createElement("div");
+    row.className = "word";
+    row.innerHTML = `
+      <div style='flex:1'>
+        <div class="en">${w.en} <span class="ipa">${w.ipa}</span></div>
+        <div class="muted" style="font-size:13px">${w.vi}</div>
+      </div>
+      <div class='row'>
+        <button class="btn" data-act="hear">🔊 Nghe</button>
+        <button class="btn primary" data-act="say">🎙️ Đọc</button>
+      </div>
+    `;
+    row.querySelector('[data-act="hear"]').addEventListener("click", ()=> speak(w.en));
+    row.querySelector('[data-act="say"]').addEventListener("click", ()=>{
+      if(!srSupported) return updateSRStatus();
+      currentPronounceTarget = w.en;
+      document.getElementById("pronounceResult").innerHTML = "";
+      speak(w.en);
+      setTimeout(()=>{
+        startListenOnce((text)=>{
+          const ok = text.trim().toLowerCase() === w.en.toLowerCase();
+          state.xp += ok ? 8 : 2; saveState(); renderHeader();
+          const div = document.getElementById("pronounceResult");
+          div.innerHTML = `<div class="toast ${ok?'ok':'warn'}">
+            <b>Kết quả:</b> ${ok? 'Chuẩn!':'Chưa khớp'}<br>
+            Bạn nói: “${text}”
+          </div>`;
+        });
+      }, 400);
+    });
+    box.appendChild(row);
+  });
+}
+
+function renderDialogue(){
+  const pack = CURRICULUM[state.activePack];
+  const body = document.getElementById("dialogueBody");
+  body.innerHTML = "";
+  pack.phrases.forEach(p=>{
+    const imgName = p.en.toLowerCase().split(' ').slice(0,2).join('_') + '.jpg';
+    const imgTag = ``;
+    const row = document.createElement("div");
+    row.className = "word";
+    row.innerHTML = `
+      <div style='flex:1'>
+        <div class="en">${p.en}</div>
+        <div class="muted" style="font-size:13px">${p.vi}</div>
+      </div>
+      <button class="btn ghost">🔊 Nghe</button>
+    `;
+    row.querySelector(".btn").addEventListener("click", ()=> speak(p.en));
+    body.appendChild(row);
+  });
+  const hint = document.createElement("div");
+  hint.className = "muted"; hint.style.marginTop = "8px";
+  hint.textContent = "Gợi ý: Lặp lại 3 lần mỗi câu, đổi tên/địa điểm để luyện linh hoạt.";
+  body.appendChild(hint);
+}
+
+let quizShuffled = [], quizIdx = 0, quizScore = 0;
+function startQuiz(){
+  const pack = CURRICULUM[state.activePack];
+  quizShuffled = shuffle(pack.words.slice());
+  quizIdx = 0; quizScore = 0;
+  renderQuiz();
+}
+function shuffle(a){ return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]); }
+function renderQuiz(){
+  const box = document.getElementById("quizBox");
+  const prog = document.getElementById("quizProgress");
+  const counter = document.getElementById("quizCounter");
+  if(quizIdx >= quizShuffled.length){
+    // Save high score per topic
+    const topicKey = state.activePack;
+    const scoreKey = 'highscore_' + topicKey;
+    const prevHigh = parseInt(localStorage.getItem(scoreKey) || '0');
+    if(quizScore > prevHigh){
+      localStorage.setItem(scoreKey, quizScore);
+    }
+    const highScore = Math.max(quizScore, prevHigh);
+    box.innerHTML = `<div class="toast ok"><b>Hoàn thành!</b> Bạn đạt ${quizScore}/${quizShuffled.length} – +${quizScore*10} XP.<br>Điểm cao nhất của chủ đề này: ${highScore}</div>
+    <div style="margin-top:10px"><button class="btn" id="again">Làm lại</button></div>`;
+    return;
+  }
+  const current = quizShuffled[quizIdx];
+    const imgName = current.en.toLowerCase().replace(/\s+/g, '_') + '.jpg';
+    const imgSrc = 'images/' + imgName;
+    const imgTag = ``;
+
+  box.innerHTML = `
+    <div style='display:flex;align-items:center;justify-content:space-between'><div>Dịch sang tiếng Anh: <b>${current.vi}</b></div></div>
+    <input type="text" id="answer" placeholder="Nhập câu trả lời bằng tiếng Anh" autocomplete="off">
+    <div class="row" style="margin-top:8px">
+      <button class="btn primary" id="submit">Trả lời</button>
+      <button class="btn ghost" id="hint">🔊 Nghe gợi ý</button>
+    </div>
+  `;
+  document.getElementById("hint").addEventListener("click", ()=> speak(current.en));
+  const onSubmit = ()=>{
+    const val = document.getElementById("answer").value.trim().toLowerCase();
+    const ok = val === current.en.toLowerCase();
+    quizScore += ok ? 1 : 0;
+    quizIdx += 1;
+    renderQuiz();
+  };
+  document.getElementById("submit").addEventListener("click", onSubmit);
+  document.getElementById("answer").addEventListener("keydown", e=>{ if(e.key==="Enter") onSubmit(); });
+  const pct = Math.round(quizIdx / quizShuffled.length * 100);
+  prog.style.width = pct + "%"; 
+  const topicKey = state.activePack;
+  const scoreKey = 'highscore_' + topicKey;
+  const prevHigh = parseInt(localStorage.getItem(scoreKey) || '0');
+  counter.textContent = `Câu ${quizIdx+1}/${quizShuffled.length} – Điểm cao nhất: ${prevHigh}`;
+
+}
+
+// ---- Main render ----
+function render(){
+  renderHeader();
+  renderTabs();
+  renderLearn();
+  renderPronounce();
+  renderDialogue();
+  if(state.activeTab==="quiz"){ startQuiz(); }
+}
+render();
+</script>
+</body>
+</html>
